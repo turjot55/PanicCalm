@@ -367,84 +367,359 @@ ul {
     color: var(--text-muted);
 }
 
-/* Watch Mockup */
+/* Apple Watch Ultra Mockup */
 .hero-device {
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.watch-mockup {
-    position: relative;
+.watch-ultra-container {
     display: flex;
     flex-direction: column;
     align-items: center;
-}
-
-.watch-frame {
-    width: 200px;
-    height: 240px;
-    background: linear-gradient(145deg, #2a2a35, #1a1a22);
-    border-radius: 50px;
-    padding: 12px;
-    box-shadow: 
-        0 30px 60px rgba(0, 0, 0, 0.5),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
     position: relative;
 }
 
-.watch-frame::before {
+/* Watch Bands */
+.watch-band-ultra {
+    width: 90px;
+    height: 120px;
+    background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 50%, #1a1a1a 100%);
+    position: relative;
+}
+
+.watch-band-ultra.top {
+    border-radius: 20px 20px 0 0;
+    background: linear-gradient(180deg, 
+        #2a2a2a 0%, 
+        #1a1a1a 20%,
+        #0f0f0f 80%,
+        #1a1a1a 100%);
+}
+
+.watch-band-ultra.bottom {
+    border-radius: 0 0 20px 20px;
+    background: linear-gradient(180deg, 
+        #1a1a1a 0%, 
+        #0f0f0f 20%,
+        #1a1a1a 80%,
+        #2a2a2a 100%);
+}
+
+/* Apple Watch Ultra Frame - Titanium look */
+.watch-ultra-frame {
+    width: 220px;
+    height: 265px;
+    background: linear-gradient(145deg, #4a4a52, #2a2a32);
+    border-radius: 52px;
+    padding: 8px;
+    box-shadow: 
+        0 40px 80px rgba(0, 0, 0, 0.6),
+        0 0 0 2px rgba(255, 255, 255, 0.05),
+        inset 0 2px 4px rgba(255, 255, 255, 0.15),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+/* Action Button (left side - Orange) */
+.watch-ultra-action-button {
+    position: absolute;
+    left: -12px;
+    top: 70px;
+    width: 14px;
+    height: 28px;
+    background: linear-gradient(180deg, #ff6b35, #e55a25);
+    border-radius: 4px;
+    box-shadow: 
+        -2px 0 4px rgba(0, 0, 0, 0.4),
+        inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+/* Digital Crown */
+.watch-ultra-crown {
+    position: absolute;
+    right: -14px;
+    top: 65px;
+    width: 16px;
+    height: 45px;
+    background: linear-gradient(180deg, #5a5a62, #3a3a42);
+    border-radius: 6px;
+    box-shadow: 
+        2px 0 4px rgba(0, 0, 0, 0.4),
+        inset 0 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+.watch-ultra-crown::before {
     content: '';
     position: absolute;
-    right: -8px;
-    top: 60px;
-    width: 6px;
-    height: 50px;
-    background: linear-gradient(180deg, #3a3a45, #2a2a35);
+    top: 5px;
+    left: 2px;
+    right: 2px;
+    bottom: 5px;
+    background: repeating-linear-gradient(
+        0deg,
+        #4a4a52 0px,
+        #4a4a52 2px,
+        #3a3a42 2px,
+        #3a3a42 4px
+    );
     border-radius: 3px;
 }
 
-.watch-screen {
+/* Side Button */
+.watch-ultra-side-button {
+    position: absolute;
+    right: -12px;
+    top: 125px;
+    width: 14px;
+    height: 32px;
+    background: linear-gradient(180deg, #5a5a62, #3a3a42);
+    border-radius: 4px;
+    box-shadow: 
+        2px 0 4px rgba(0, 0, 0, 0.4),
+        inset 0 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+/* Watch Screen */
+.watch-ultra-screen {
     width: 100%;
     height: 100%;
-    background: linear-gradient(180deg, #1a1a25 0%, #0f0f18 100%);
-    border-radius: 42px;
+    background: #000000;
+    border-radius: 46px;
     overflow: hidden;
     position: relative;
 }
 
-.watch-ui {
-    padding: 16px;
+/* Watch UI */
+.watch-ultra-ui {
+    padding: 12px;
     height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
+    background: radial-gradient(ellipse at center, #1a0a0a 0%, #000000 70%);
+    position: relative;
+}
+
+/* Status Bar */
+.watch-ultra-status-bar {
+    display: flex;
     justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 4px 8px;
+    font-size: 0.65rem;
 }
 
-.watch-time {
+.status-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.settings-icon {
+    font-size: 0.7rem;
+    opacity: 0.8;
+}
+
+.sos-badge {
+    background: rgba(255, 59, 48, 0.3);
+    color: #ff3b30;
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-size: 0.55rem;
+    font-weight: 700;
+    border: 1px solid rgba(255, 59, 48, 0.5);
+}
+
+.status-time {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: white;
+}
+
+.status-right {
+    display: flex;
+    align-items: center;
+}
+
+.battery-icon {
+    font-size: 0.7rem;
+}
+
+/* Panic Alert Container */
+.panic-alert-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    width: 100%;
+}
+
+/* Pulse Rings */
+.pulse-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 59, 48, 0.4);
+    animation: pulse-expand 2s ease-out infinite;
+}
+
+.ring-1 {
+    width: 100px;
+    height: 100px;
+    animation-delay: 0s;
+}
+
+.ring-2 {
+    width: 130px;
+    height: 130px;
+    animation-delay: 0.5s;
+}
+
+.ring-3 {
+    width: 160px;
+    height: 160px;
+    animation-delay: 1s;
+}
+
+@keyframes pulse-expand {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1.3);
+        opacity: 0;
+    }
+}
+
+/* Panic Circle */
+.panic-circle {
+    width: 95px;
+    height: 95px;
+    background: radial-gradient(circle at 30% 30%, 
+        rgba(255, 80, 60, 0.9) 0%, 
+        rgba(180, 30, 30, 0.95) 50%,
+        rgba(120, 20, 20, 1) 100%);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 
+        0 0 30px rgba(255, 59, 48, 0.6),
+        0 0 60px rgba(255, 59, 48, 0.3),
+        inset 0 -5px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 2;
+}
+
+.panic-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.panic-label {
+    font-size: 0.5rem;
+    font-weight: 700;
+    color: #ff9090;
+    letter-spacing: 0.5px;
+}
+
+.heart-rate {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.heart-icon {
+    font-size: 0.6rem;
+    animation: heartbeat 1s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.bpm-value {
     font-size: 0.75rem;
-    font-weight: 600;
-    color: var(--text-secondary);
+    font-weight: 700;
+    color: white;
 }
 
-.watch-fox {
-    font-size: 3rem;
-    animation: bounce 2s ease-in-out infinite;
+.breathing-text {
+    font-size: 0.45rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 2px;
 }
 
-@keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
+.progress-dots {
+    display: flex;
+    gap: 4px;
+    margin-top: 4px;
 }
 
-.watch-status {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--accent-teal);
-    text-align: center;
+.progress-dots .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
 }
 
+.progress-dots .dot.active {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* I'm Okay Button */
+.im-okay-btn {
+    background: linear-gradient(180deg, 
+        rgba(255, 120, 120, 0.9) 0%, 
+        rgba(200, 80, 80, 0.9) 100%);
+    border: none;
+    color: white;
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 8px 28px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 8px;
+    box-shadow: 
+        0 4px 15px rgba(255, 59, 48, 0.4),
+        inset 0 1px 2px rgba(255, 255, 255, 0.2);
+    transition: all 0.2s ease;
+}
+
+.im-okay-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 
+        0 6px 20px rgba(255, 59, 48, 0.5),
+        inset 0 1px 2px rgba(255, 255, 255, 0.2);
+}
+
+/* Page Indicator */
+.page-indicator {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    margin-bottom: 4px;
+}
+
+.page-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.page-dot.active {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* Legacy styles kept for compatibility */
 .watch-score {
     width: 100%;
     text-align: center;
@@ -1286,23 +1561,78 @@ ul {
         padding: 100px 0 60px;
     }
     
-    .watch-frame {
-        width: 160px;
-        height: 192px;
-        border-radius: 40px;
+    /* Apple Watch Ultra responsive */
+    .watch-ultra-frame {
+        width: 180px;
+        height: 215px;
+        border-radius: 42px;
     }
     
-    .watch-screen {
-        border-radius: 34px;
+    .watch-ultra-screen {
+        border-radius: 36px;
     }
     
-    .watch-fox {
-        font-size: 2.5rem;
+    .watch-band-ultra {
+        width: 75px;
+        height: 100px;
     }
     
-    .watch-band {
-        width: 64px;
-        height: 80px;
+    .panic-circle {
+        width: 78px;
+        height: 78px;
+    }
+    
+    .ring-1 {
+        width: 85px;
+        height: 85px;
+    }
+    
+    .ring-2 {
+        width: 110px;
+        height: 110px;
+    }
+    
+    .ring-3 {
+        width: 135px;
+        height: 135px;
+    }
+    
+    .panic-label {
+        font-size: 0.4rem;
+    }
+    
+    .bpm-value {
+        font-size: 0.65rem;
+    }
+    
+    .breathing-text {
+        font-size: 0.38rem;
+    }
+    
+    .im-okay-btn {
+        font-size: 0.5rem;
+        padding: 6px 22px;
+    }
+    
+    .watch-ultra-action-button {
+        left: -10px;
+        top: 55px;
+        width: 12px;
+        height: 24px;
+    }
+    
+    .watch-ultra-crown {
+        right: -12px;
+        top: 50px;
+        width: 14px;
+        height: 38px;
+    }
+    
+    .watch-ultra-side-button {
+        right: -10px;
+        top: 100px;
+        width: 12px;
+        height: 26px;
     }
     
     .features-grid {
